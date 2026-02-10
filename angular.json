@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "ee63bc22-47c1-456a-a0f5-da2bcb72173b"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -22,6 +23,7 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            
             "inlineStyleLanguage": "scss",
             "assets": [
               {
@@ -69,7 +71,8 @@
               "buildTarget": "cadastro-produtos:build:production"
             },
             "development": {
-              "buildTarget": "cadastro-produtos:build:development"
+              "buildTarget": "cadastro-produtos:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

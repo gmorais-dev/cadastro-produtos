@@ -1,0 +1,53 @@
+<div class="container">
+  <mat-card class="list-card">
+    <mat-card-header style="display: flex; justify-content: space-between; align-items: center; padding: 16px;">
+      <mat-card-title>Produtos Cadastrados</mat-card-title>
+      <button mat-raised-button color="primary" (click)="carregarProdutos()">
+        <mat-icon>refresh</mat-icon> Atualizar
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <table mat-table [dataSource]="produtos" class="mat-elevation-z8" style="width: 100%;">
+
+        <ng-container matColumnDef="codigo">
+          <th mat-header-cell *matHeaderCellDef> Código </th>
+          <td mat-cell *matCellDef="let item"> {{item.codigo}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="descricao">
+          <th mat-header-cell *matHeaderCellDef> Descrição </th>
+          <td mat-cell *matCellDef="let item"> {{item.descricao}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status </th>
+          <td mat-cell *matCellDef="let item">
+            <mat-chip [style.background-color]="item.status ? '#e8f5e9' : '#ffebee'" 
+                      [style.color]="item.status ? '#2e7d32' : '#c62828'">
+              {{ item.status ? 'Ativo' : 'Inativo' }}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef> Ações </th>
+          <td mat-cell *matCellDef="let item">
+            <button mat-icon-button color="accent">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" colspan="4" style="text-align: center; padding: 20px;">
+            Nenhum produto encontrado.
+          </td>
+        </tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>
